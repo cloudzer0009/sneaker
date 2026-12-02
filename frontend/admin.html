@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - SNEAKERS Shop</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="admin">
+<div id="site-header" hidden></div>
+<main id="admin-dashboard" class="admin-shell">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="index.html"><span class="admin-brand-mark">S</span><span>Sneakers<span>Store admin</span></span></a>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <button class="admin-nav-item on" type="button" data-admin-tab="overview">Overview</button>
+      <button class="admin-nav-item" type="button" data-admin-tab="orders">Orders</button>
+      <button class="admin-nav-item" type="button" data-admin-tab="inventory">Inventory</button>
+      <button class="admin-nav-item" type="button" data-admin-tab="deleted">Deleted products</button>
+    </nav>
+    <a class="admin-store-link" href="index.html">View storefront</a>
+  </aside>
+  <div class="admin-workspace">
+    <header class="admin-topbar"><div><span class="admin-live-dot"></span> Shop management</div><div class="admin-user"><span id="admin-greeting">Admin</span><button class="link" id="admin-logout" type="button">Sign out</button></div></header>
+    <div class="admin-content">
+      <p class="account-disclaimer">Store records and access are managed by the backend.</p>
+      <section class="admin-panel" data-admin-panel="overview">
+        <div class="admin-page-title"><div><p class="admin-kicker">Store at a glance</p><h1>Overview</h1></div><time id="admin-today"></time></div>
+        <div class="admin-stats" aria-label="Shop activity">
+          <div><span>Orders</span><strong id="admin-orders-count">0</strong></div>
+          <div><span>Products</span><strong id="admin-products-count">0</strong></div>
+          <div><span>Messages</span><strong id="admin-messages-count">0</strong></div>
+          <div><span>Subscribers</span><strong id="admin-subscribers-count">0</strong></div>
+        </div>
+        <section class="admin-section"><div class="admin-section-head"><h2>Recent orders</h2><button class="admin-text-action" type="button" data-open-tab="orders">View all</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th></tr></thead><tbody id="admin-recent-orders"></tbody></table></div></section>
+      </section>
+      <section class="admin-panel" data-admin-panel="orders" hidden>
+        <div class="admin-page-title"><div><p class="admin-kicker">Sales</p><h1>Orders</h1></div></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Date</th></tr></thead><tbody id="admin-orders"></tbody></table></div>
+      </section>
+      <section class="admin-panel" data-admin-panel="inventory" hidden>
+        <div class="admin-page-title"><div><p class="admin-kicker">Catalog</p><h1>Inventory</h1></div><button class="btn lime" type="button" id="inventory-add">Add product</button></div>
+        <form class="inventory-form" id="inventory-form" hidden>
+          <h2 id="inventory-form-title">Add product</h2>
+          <input type="hidden" name="id">
+          <div class="inventory-fields">
+            <div class="field"><label for="inventory-name">Product name</label><input id="inventory-name" name="name" required><span class="msg"></span></div>
+            <div class="field"><label for="inventory-brand">Brand</label><input id="inventory-brand" name="brand" required><span class="msg"></span></div>
+            <div class="field"><label for="inventory-category">Category</label><select id="inventory-category" name="cat"><option>Running</option><option>Basketball</option><option>Lifestyle</option></select></div>
+            <div class="field"><label for="inventory-price">Price (PHP)</label><input id="inventory-price" name="price" type="number" min="1" step="1" required><span class="msg"></span></div>
+            <div class="field"><label for="inventory-stock">Stock quantity</label><input id="inventory-stock" name="stock" type="number" min="0" step="1" required><span class="msg"></span></div>
+            <div class="field"><label for="inventory-color">Color</label><select id="inventory-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option><option>maroon</option><option>green</option><option>orange</option><option>lime</option><option>grey</option><option>pink</option></select></div>
+            <div class="field"><label for="inventory-tag">Label</label><select id="inventory-tag" name="tag"><option value="">None</option><option>New</option><option>Sale</option></select></div>
+            <div class="field"><label for="inventory-image">Image path or URL (optional)</label><input id="inventory-image" name="image" type="text" placeholder="images/shoe.jpg"></div>
+          </div>
+          <div class="inventory-form-actions"><button class="btn lime" type="submit">Save product</button><button class="btn" type="button" id="inventory-cancel">Cancel</button></div>
+        </form>
+        <div class="admin-table-wrap"><table class="admin-table inventory-table"><thead><tr><th>Product</th><th>Brand / category</th><th>Price</th><th>In stock</th><th>Label</th><th>Actions</th></tr></thead><tbody id="admin-inventory"></tbody></table></div>
+      </section>
+      <section class="admin-panel" data-admin-panel="deleted" hidden>
+        <div class="admin-page-title"><div><p class="admin-kicker">Inventory archive</p><h1>Deleted products</h1></div></div>
+        <div class="admin-table-wrap"><table class="admin-table inventory-table"><thead><tr><th>Product</th><th>Brand / category</th><th>Price</th><th>In stock</th><th>Actions</th></tr></thead><tbody id="admin-deleted-products"></tbody></table></div>
+      </section>
+      <section class="admin-panel" data-admin-panel="messages" hidden>
+        <div class="admin-page-title"><div><p class="admin-kicker">Customer service</p><h1>Messages</h1></div></div>
+        <div id="admin-messages" class="admin-messages"></div>
+      </section>
+      <section class="admin-panel" data-admin-panel="subscribers" hidden>
+        <div class="admin-page-title"><div><p class="admin-kicker">Audience</p><h1>Subscribers</h1></div></div>
+        <ul id="admin-subscribers" class="admin-subscriber-list"></ul>
+      </section>
+      <section class="admin-panel" data-admin-panel="profile" hidden>
+        <div class="admin-page-title"><div><p class="admin-kicker">Account settings</p><h1>Admin profile</h1></div></div>
+        <form class="form admin-profile-form" id="admin-profile-form">
+          <div class="field"><label for="admin-profile-name">Display name</label><input id="admin-profile-name" name="name" required minlength="2"><span class="msg"></span></div>
+          <div class="field"><label for="admin-profile-email">Contact email</label><input id="admin-profile-email" name="email" type="email" autocomplete="email"><span class="msg"></span></div>
+          <button class="btn lime" type="submit">Save profile</button>
+          <p id="admin-profile-status" class="meta" role="status" hidden></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="site-footer" hidden></div>
+</body>
+</html>

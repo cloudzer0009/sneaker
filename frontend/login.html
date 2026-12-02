@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In - SNEAKERS Shop</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap");
+:root{--ink:#0a0a0a;--lime:#b9f23c;--blue:#1d5bd6;--grey:#f2f2f2;--muted:#666;--line:#e0e0e0;--red:#e5322d;--display:"Anton",Impact,"Arial Narrow",sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--ink);background:#fff;min-height:100vh}
+.split{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.hero{background:linear-gradient(rgba(10,10,10,.18),rgba(10,10,10,.55)),url("images/login-hero.png") center 35%/cover no-repeat;color:#fff;padding:2.5rem 3.5rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-18%;bottom:-22%;width:78%;aspect-ratio:1;background:var(--lime);border-radius:50%;opacity:.95;display:none}
+.logo{font-family:var(--display);font-size:1.8rem;line-height:1;text-transform:uppercase;text-decoration:none;background:var(--lime);color:var(--ink);padding:.25rem .7rem;transform:skew(-8deg);align-self:flex-start;z-index:2}
+.hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.2rem,7vw,6.5rem);line-height:.92;margin:0 0 1rem;position:relative;z-index:2}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{max-width:30ch;color:#c9c9c9;line-height:1.55;margin:0;position:relative;z-index:2}
+.panel{display:grid;place-items:center;padding:2rem 1.5rem}
+.card{width:100%;max-width:400px}
+.card h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:2.6rem;line-height:1;margin:0 0 .4rem}
+.sub{color:var(--muted);margin:0 0 1.8rem}
+.field{margin-bottom:1.1rem}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.4rem}
+.input{position:relative}
+input{width:100%;font:inherit;padding:.85rem 1rem;border:2px solid var(--line);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,91,214,.15)}
+input[aria-invalid=true]{border-color:var(--red)}
+.toggle{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:.82rem;font-weight:600;color:var(--blue);padding:.5rem .7rem;cursor:pointer;border-radius:8px}
+.msg{display:block;min-height:1.1em;font-size:.8rem;color:var(--red);margin-top:.3rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin:-.2rem 0 1.3rem;font-size:.88rem}
+.row label{display:flex;gap:.5rem;align-items:center;font-weight:500;margin:0}
+.row input{width:auto;accent-color:var(--ink)}
+.btn{width:100%;font:inherit;font-weight:700;font-size:1rem;padding:.95rem 1.2rem;border:2px solid var(--ink);border-radius:10px;background:var(--lime);color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:focus-visible,.toggle:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.notice{padding:.75rem 1rem;border-radius:10px;background:var(--grey);margin-bottom:1.2rem;font-size:.9rem}
+.notice.error{background:#fdecea;color:#9c1c18}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;background:var(--grey);padding:.3rem;border-radius:12px;margin-bottom:1.4rem}
+.role{border:0;background:none;font:inherit;font-weight:700;padding:.7rem;border-radius:9px;cursor:pointer;color:var(--muted)}
+.role[aria-selected=true]{background:var(--ink);color:var(--lime)}
+.role:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.alt{text-align:center;margin-top:1.6rem;color:var(--muted);font-size:.92rem}
+.alt a,.row a{color:var(--blue);font-weight:600}
+.demo{margin-top:1.8rem;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:860px){.split{grid-template-columns:1fr}.hero{min-height:200px;padding:1.5rem}.hero h1{font-size:2.6rem}.hero p{display:none}.hero::before,.hero::after{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="config.js"></script>
+<div class="split">
+  <section class="hero" aria-hidden="false">
+    <a class="logo" href="index.html">Sneakers</a>
+    <div><h1>Step back <em>in.</em></h1><p>Sign in to track your orders, check out faster and manage your shop.</p></div>
+  </section>
+  <main class="panel">
+    <div class="card">
+      <h2>Log in</h2>
+      <p class="sub" id="sub">Welcome back. Enter your details to continue.</p>
+      <div class="roles" role="tablist" aria-label="Log in as">
+        <button class="role" type="button" role="tab" id="tab-user" data-role="user" aria-selected="true">User</button>
+        <button class="role" type="button" role="tab" id="tab-admin" data-role="admin" aria-selected="false">Admin</button>
+      </div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <form id="login-form" novalidate>
+        <div class="field"><label for="identifier" id="id-label">Email</label>
+          <input id="identifier" name="identifier" type="email" autocomplete="email" required><span class="msg"></span></div>
+        <div class="field"><label for="password">Password</label>
+          <div class="input"><input id="password" name="password" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" required>
+          <button class="toggle" type="button" id="toggle" aria-controls="password">Show</button></div><span class="msg"></span></div>
+        <div class="row" id="remember-row"><label><input type="checkbox" id="remember"> Remember my email</label></div>
+        <button class="btn" type="submit" id="submit">Log in</button>
+      </form>
+      <p class="alt" id="signup-line">New here? <a href="account.html">Create an account</a></p>
+      <p class="demo">Sign-in and account data are secured by the SNEAKERS backend.</p>
+    </div>
+  </main>
+</div>
+<script>
+(() => {
+  const SESSION_KEY='sneakers-session-v1', TOKEN_KEY='sneakers-token-v1', CART_KEY='sneakers-cart-v2', REMEMBER_KEY='sneakers-remember-email';
+  const $=(s)=>document.querySelector(s);
+  const apiBase=(window.SNEAKERS_API_URL||(['localhost','127.0.0.1'].includes(location.hostname)?`${location.protocol}//${location.hostname}:5000/api`:`${location.origin}/api`)).replace(/\/+$/,'');
+  const request=async(path,body)=>{const token=sessionStorage.getItem(TOKEN_KEY);const response=await fetch(`${apiBase}${path}`,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},body:JSON.stringify(body)});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||`Request failed (${response.status}).`);return data};
+  const syncCart=async()=>{let cart=[];try{cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]')}catch(e){}for(const item of cart){await request('/cart',{productId:item.id,size:String(item.size),color:item.color,quantity:item.qty})}localStorage.setItem(CART_KEY,'[]')};
+  const form=$('#login-form'), notice=$('#notice'), idEl=$('#identifier'), pwEl=$('#password');
+  const params=new URLSearchParams(location.search);
+  const show=(t,err)=>{notice.textContent=t;notice.classList.toggle('error',!!err);notice.hidden=false};
+  const mark=(el,t)=>{el.setAttribute('aria-invalid',!!t);el.closest('.field').querySelector('.msg').textContent=t||''};
+  try{const s=JSON.parse(sessionStorage.getItem(SESSION_KEY));
+    if(s&&!params.has('switch')){location.replace(s.role==='admin'?'admin.html':'index.html');return}}catch(e){}
+  try{const r=localStorage.getItem(REMEMBER_KEY);if(r){idEl.value=r;$('#remember').checked=true}}catch(e){}
+  let role='user';
+  const setRole=r=>{role=r;const a=r==='admin';
+    $('#tab-user').setAttribute('aria-selected',!a);$('#tab-admin').setAttribute('aria-selected',a);
+    $('#id-label').textContent=a?'Admin email':'Email';
+    idEl.type='email';idEl.autocomplete='email';idEl.value=a?'':(localStorage.getItem(REMEMBER_KEY)||'');
+    $('#remember-row').hidden=a;$('#signup-line').hidden=a;
+    $('#sub').textContent=a?'Authorized staff only. Use your admin account email.':'Welcome back. Enter your details to continue.';
+    notice.hidden=true;mark(idEl,'');mark(pwEl,'');pwEl.value='';};
+  document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',()=>setRole(b.dataset.role)));
+  if(params.has('admin')){setRole('admin');show('Log in as admin to open the dashboard.')}
+  $('#toggle').addEventListener('click',e=>{const h=pwEl.type==='password';pwEl.type=h?'text':'password';e.target.textContent=h?'Hide':'Show'});
+  pwEl.addEventListener('input',()=>{pwEl.value=pwEl.value.replace(/\D/g,'')});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();notice.hidden=true;
+    const id=idEl.value.trim().toLowerCase(), pw=pwEl.value;
+    mark(idEl,id?'':(role==='admin'?'Enter your admin email.':'Enter your email.'));
+    mark(pwEl,pw?(/^\d+$/.test(pw)?'':'Use numbers only for the password.'):'Enter your password.');
+    if(!id||!pw||!/^\d+$/.test(pw))return;
+    const btn=$('#submit');btn.disabled=true;btn.textContent='Logging in...';
+    const fail=(message)=>{btn.disabled=false;btn.textContent='Log in';show(message||'Email or password is incorrect.',true)};
+    try{
+      if(role==='user')try{$('#remember').checked?localStorage.setItem(REMEMBER_KEY,id):localStorage.removeItem(REMEMBER_KEY)}catch(e){}
+      const payload=await request('/auth/login',{email:id,password:pw});
+      if((role==='admin')!==(payload.user.role==='admin')){fail(role==='admin'?'This account does not have admin access.':'Use the Admin sign-in tab for this account.');return}
+      sessionStorage.setItem(TOKEN_KEY,payload.token);
+      sessionStorage.setItem(SESSION_KEY,JSON.stringify({id:payload.user.id,role:payload.user.role==='admin'?'admin':'user',name:payload.user.name,email:payload.user.email}));
+      try{await syncCart()}catch(err){console.error('Could not sync shopping cart:',err);fail(err.message);return}
+      location.href=payload.user.role==='admin'?'admin.html':params.get('return')==='checkout'?'cart.html?checkout':'index.html';
+    }catch(err){fail(err.message)}
+  });
+})();
+</script>
+</body>
+</html>

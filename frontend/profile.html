@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - SNEAKERS Shop</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="profile">
+<div id="site-header"></div>
+<main id="user-profile">
+  <section class="page-head"><div class="wrap"><h1>My <em>profile</em></h1><p id="profile-welcome">Your account details and orders.</p></div></section>
+  <section class="section"><div class="wrap profile-layout">
+    <section class="profile-section"><h2>Account details</h2>
+      <form class="form" id="user-profile-form">
+        <div class="field"><label for="profile-name">Name</label><input id="profile-name" name="name" autocomplete="name" required minlength="2"><span class="msg"></span></div>
+        <div class="field"><label for="profile-email">Email</label><input id="profile-email" name="email" type="email" autocomplete="email" required><span class="msg"></span></div>
+        <button class="btn lime" type="submit">Save profile</button>
+        <p id="profile-status" class="meta" role="status" hidden></p>
+      </form>
+    </section>
+    <section class="profile-section"><h2>My orders</h2>
+      <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Items</th><th>Total</th><th>Date</th></tr></thead><tbody id="profile-orders"></tbody></table></div>
+    </section>
+  </div></section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
